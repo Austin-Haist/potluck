@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | Potluck{% endblock %}
+{% block content %}
+<section class="panel signup">
+    <p class="eyebrow">JOIN THE POTLUCK</p>
+    <h1>Bring a dish</h1>
+    <p>Tell everyone what you plan to bring.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button" type="submit">Add my dish</button>
+        <a class="back" href="{% url 'root' %}">Back to menu</a>
+    </form>
+</section>
+{% endblock %}

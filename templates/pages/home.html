@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Home | Potluck{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">LET'S EAT TOGETHER</p>
+    <h1>Welcome to the potluck!</h1>
+    <p>See what everyone is bringing and add your own dish to the list.</p>
+    <a class="button" href="{% url 'signup' %}">Sign up to bring a dish</a>
+</section>
+<section class="panel">
+    <h2>What's on the menu?</h2>
+    <p>{{ dishes|length }} dish{{ dishes|length|pluralize:"es" }} signed up</p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Dish</th><th>Category</th><th>Brought by</th></tr></thead>
+        <tbody>
+        {% for dish in dishes %}
+        <tr><td>{{ dish.dish }}</td><td>{{ dish.category }}</td><td>{{ dish.name }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">No dishes yet. Be the first to sign up!</td></tr>
+        {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+{% endblock %}
