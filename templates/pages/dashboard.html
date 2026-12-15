@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Potluck{% endblock %}
+{% block content %}
+<section class="hero dashboard">
+    <div>
+        <p class="eyebrow">GOOD FOOD, GOOD COMPANY</p>
+        <h1>Better together.</h1>
+        <p>Plan a shared meal without the group chat confusion. See what everyone is bringing and add your own dish.</p>
+    </div>
+    <div class="food-art" aria-hidden="true">🍽️</div>
+</section>
+<section class="panel event">
+    <div>
+        <p class="eyebrow">YOUR POTLUCK</p>
+        <h2>Community Potluck</h2>
+        <p>Friends, family and coworkers are welcome.</p>
+    </div>
+    <a class="button" href="{% url 'home' %}">View potluck →</a>
+</section>
+{% endblock %}

@@ -9,7 +9,7 @@
         {% csrf_token %}
         {{ form.as_p }}
         <button class="button" type="submit">Add my dish</button>
-        <a class="back" href="{% url 'root' %}">Back to menu</a>
+        <a class="back" href="{% url 'home' %}">Back to menu</a>
     </form>
 </section>
 {% endblock %}
