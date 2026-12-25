@@ -37,3 +37,15 @@ footer { text-align: center; padding: 20px; color: #48664d; font-size: 14px; }
 .logout-form button { border: 0; background: none; color: #a54424; font: inherit; cursor: pointer; padding: 0; }
 .helptext, .signup form ul { font-size: 13px; color: #48664d; }
 .signup form .errorlist { color: #a12626; }
+
+/* Potluck and dish management */
+.section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin: 24px 0 16px; }
+.event { margin-bottom: 16px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.button.small { padding: 6px 12px; font-size: 14px; }
+.button.danger { background: #a12626; }
+.button.danger:hover { background: #7c1c1c; }
+textarea { width: 100%; padding: 12px; border: 1px solid #aeb9ae; border-radius: 8px; font: inherit; resize: vertical; min-height: 100px; }
+
+.button.secondary { background: #48664d; }
+.button.secondary:hover { background: #36513a; }

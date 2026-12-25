@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Delete | Potluck{% endblock %}
+{% block content %}
+<section class="panel signup">
+    <h1>Confirm deletion</h1>
+    <p>Are you sure you want to delete <strong>{{ object }}</strong>?</p>
+    {% if object.potluck_id %}
+    <p>This dish will be removed from the menu.</p>
+    {% else %}
+    <p>This potluck and all its dishes will be permanently deleted.</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <button class="button danger" type="submit">Yes, delete</button>
+        {% if object.potluck_id %}
+        <a class="back" href="{% url 'potluck_menu' object.potluck_id %}">Cancel</a>
+        {% else %}
+        <a class="back" href="{% url 'root' %}">Cancel</a>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

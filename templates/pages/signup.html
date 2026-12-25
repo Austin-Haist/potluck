@@ -1,15 +1,27 @@
 {% extends 'base.html' %}
-{% block title %}Sign Up | Potluck{% endblock %}
+{% block title %}{% if object %}Edit Dish{% else %}Bring Dish{% endif %} | Potluck{% endblock %}
 {% block content %}
 <section class="panel signup">
-    <p class="eyebrow">JOIN THE POTLUCK</p>
+    {% if object %}
+    <h1>Edit dish</h1>
+    {% else %}
     <h1>Bring a dish</h1>
     <p>Tell everyone what you plan to bring.</p>
+    {% endif %}
+    {% if object or has_potlucks %}
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
-        <button class="button" type="submit">Add my dish</button>
-        <a class="back" href="{% url 'home' %}">Back to menu</a>
+        <button class="button" type="submit">{% if object %}Save changes{% else %}Add my dish{% endif %}</button>
+        {% if object %}
+        <a class="back" href="{% url 'potluck_menu' object.potluck_id %}">Back to menu</a>
+        {% else %}
+        <a class="back" href="{% url 'root' %}">All potlucks</a>
+        {% endif %}
     </form>
+    {% else %}
+    <p>You have no assigned potlucks. An administrator must add you before you can bring a dish.</p>
+    <a class="back" href="{% url 'root' %}">Back to dashboard</a>
+    {% endif %}
 </section>
 {% endblock %}

@@ -9,12 +9,39 @@
     </div>
     <div class="food-art" aria-hidden="true">🍽️</div>
 </section>
+
+<div class="section-heading">
+    <h2>{% if user.is_staff %}Upcoming potlucks{% else %}My potlucks{% endif %}</h2>
+    {% if user.is_staff %}
+    <a class="button" href="{% url 'add_potluck' %}">+ Add Potluck</a>
+    {% endif %}
+</div>
+
+{% for potluck in potlucks %}
 <section class="panel event">
     <div>
-        <p class="eyebrow">YOUR POTLUCK</p>
-        <h2>Community Potluck</h2>
-        <p>Friends, family and coworkers are welcome.</p>
+        <h2>{{ potluck.title }}</h2>
+        <p>{{ potluck.description }}</p>
     </div>
-    <a class="button" href="{% url 'home' %}">View potluck →</a>
+    <div class="actions">
+        <a class="button" href="{% url 'potluck_menu' potluck.pk %}">View potluck →</a>
+        {% if user.is_staff %}
+        <a class="button secondary" href="{% url 'manage_members' potluck.pk %}">Manage Users</a>
+        <a class="button danger" href="{% url 'delete_potluck' potluck.pk %}">Delete</a>
+        {% endif %}
+    </div>
 </section>
+{% empty %}
+<section class="panel">
+    {% if not user.is_authenticated %}
+    <p>Log in or create an account to see your assigned potlucks.</p>
+    <a class="button" href="{% url 'login' %}">Log In</a>
+    <a class="back" href="{% url 'register' %}">Create Account</a>
+    {% elif user.is_staff %}
+    <p>No potlucks have been created yet.</p>
+    {% else %}
+    <p>You have not been added to any potlucks yet. Ask your administrator to add you.</p>
+    {% endif %}
+</section>
+{% endfor %}
 {% endblock %}
